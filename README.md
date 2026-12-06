@@ -1,5 +1,7 @@
 # Did You Know Reels
 
+<p align="center"><img src="docs/demo.gif" width="300" alt="Demo: ask Claude for a reel, get a finished video"><br><sub>One sentence in Claude Code → a finished 34-second Reel (example render, with the placeholder host).</sub></p>
+
 **A Claude Code skill for one niche: "did you know?" Reels.** Short, true history stories about everyday things (a word, an object, a famous place), told with real archive photos, an excited AI voice and your own talking host. You pick a subject. Claude researches it, checks every fact in 2 sources, finds free-licence photos, writes the script, makes the voice, and renders a 30-second vertical video, with a cover and a ready caption.
 
 > Not for every kind of video: talking-head tips, product ads, memes or tutorials need a different recipe.
@@ -19,6 +21,10 @@ out:    public/stories/001-ok/final.mp4 · cover.jpg · caption.txt
 - **A pipeline**, in `pipeline/`. It covers photo search and download with licence tracking, the AI voice (Chatterbox, with pitch-steady takes), word timings (Whisper), quality-check contact sheets and credits.
 - **A video template**, in `video/`, built with [Remotion](https://remotion.dev). It has old-print photos with Ken Burns zoom, word-by-word comic captions, text cards, punch and glitch transitions, a talking host, music ducking, sound effects, 4 cover styles and loudness at -14 LUFS.
 - **An example story**, in `public/stories/example-ok/`, so your first render works in minutes.
+
+Every shot of the example Reel, plus its cover (the sheet Claude checks before showing you a video):
+
+![Storyboard of the example Reel](docs/storyboard.jpg)
 
 ## Requirements
 - macOS on **Apple Silicon** (M1 or newer), because Whisper runs on MLX
