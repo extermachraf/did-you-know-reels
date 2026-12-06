@@ -1,6 +1,6 @@
 # Did You Know Reels
 
-<p align="center"><img src="docs/demo.gif" width="300" alt="Demo: ask Claude for a reel, get a finished video"><br><sub>One sentence in Claude Code → a finished 34-second Reel (example render, with the placeholder host).</sub></p>
+<p align="center"><img src="docs/demo.gif" width="300" alt="Demo: ask Claude for a reel, get a finished video"><br><sub>One sentence in Claude Code → a finished 34-second Reel (example render, with my own Blender host — yours goes there; no host is included).</sub></p>
 
 **A Claude Code skill for one niche: "did you know?" Reels.** Short, true history stories about everyday things (a word, an object, a famous place), told with real archive photos, an excited AI voice and your own talking host. You pick a subject. Claude researches it, checks every fact in 2 sources, finds free-licence photos, writes the script, makes the voice, and renders a 30-second vertical video, with a cover and a ready caption.
 
