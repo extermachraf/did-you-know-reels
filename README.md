@@ -25,7 +25,7 @@ out:    public/stories/001-ok/final.mp4 · cover.jpg · caption.txt
 
 ## Install
 ```bash
-git clone https://github.com/<you>/claude-reels-skill.git
+git clone https://github.com/extermachraf/claude-reels-skill.git
 cd claude-reels-skill
 ./setup.sh
 ```
