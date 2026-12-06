@@ -34,9 +34,8 @@ def kokoro(text, voice):
 
 def align(text, wav_path):
     """Word times for a clip whose voice has no timings (Chatterbox): Whisper hears it, then the times are put on the script's own words."""
-    import mlx_whisper, difflib
-    r = mlx_whisper.transcribe(wav_path, path_or_hf_repo='mlx-community/whisper-small.en-mlx', word_timestamps=True)
-    heard = [w for seg in r['segments'] for w in seg['words']]
+    import difflib, stt
+    heard = stt.transcribe(wav_path, 'small', words=True)['words']
     mine = text.replace('...', '... ').split()
     n = lambda s: re.sub(r'[^\w]', '', s.lower())
     sm = difflib.SequenceMatcher(a=[n(w) for w in mine], b=[n(w['word']) for w in heard], autojunk=False)

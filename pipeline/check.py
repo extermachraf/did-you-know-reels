@@ -38,9 +38,9 @@ elif step == 'host':
     print('The face must fill the round corner box, and frame 01 must have the mouth closed.')
 
 elif step == 'voice':
-    import mlx_whisper
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import stt
     for it in json.load(open(f'{S}/.tts/chunkjobs.json'))['items']:
-        r = mlx_whisper.transcribe(it['out'], path_or_hf_repo='mlx-community/whisper-large-v3-turbo')
+        r = stt.transcribe(it['out'], 'large')
         print('SCRIPT:', it['text']); print('HEARD: ', r['text'].strip()); print()
 
 elif step == 'frames':

@@ -18,7 +18,8 @@ def pitch(wav, sr):
     return float(np.median(f0)) if len(f0) else 0.0
 
 J = json.load(open(sys.argv[1])); v = J["voice"]
-m = ChatterboxTTS.from_pretrained(device="mps" if torch.backends.mps.is_available() else "cpu")
+dev = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"   # NVIDIA, Apple, or CPU (slow)
+m = ChatterboxTTS.from_pretrained(device=dev)
 kw = dict(exaggeration=v.get("exaggeration", 0.85), cfg_weight=v.get("cfg", 0.35))
 if v.get("ref"): kw["audio_prompt_path"] = v["ref"]
 for it in J["items"]:

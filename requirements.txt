@@ -1,6 +1,8 @@
-# tools, captions timing (Whisper on Apple Silicon), checks
+# tools, word timings (Whisper), checks
 numpy==2.4.6
 soundfile==0.14.0
 librosa==0.11.0
 pillow==13.0.0
-mlx-whisper==0.4.3
+# Whisper: MLX on Apple Silicon Macs, faster-whisper everywhere else (Linux, Windows/WSL, Intel Macs)
+mlx-whisper==0.4.3; sys_platform == "darwin" and platform_machine == "arm64"
+faster-whisper>=1.1,<2; sys_platform != "darwin" or platform_machine != "arm64"

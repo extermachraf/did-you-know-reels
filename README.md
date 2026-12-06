@@ -27,8 +27,16 @@ Every shot of the example Reel, plus its cover (the sheet Claude checks before s
 ![Storyboard of the example Reel](docs/storyboard.jpg)
 
 ## Requirements
-- macOS on **Apple Silicon** (M1 or newer), because Whisper runs on MLX
-- [Homebrew](https://brew.sh) and [Claude Code](https://claude.com/claude-code)
+Works on **macOS, Linux and Windows (through WSL)**, with [Claude Code](https://claude.com/claude-code).
+
+| Computer | Speed | Notes |
+|----------|-------|-------|
+| Mac with Apple Silicon (M1 or newer) | ⚡ fast | tested; Whisper runs on MLX, voice on the Apple GPU |
+| Linux / Windows with an NVIDIA GPU | ⚡ fast | voice + Whisper on CUDA (not tested yet: please open an issue if something breaks) |
+| Any other computer (CPU only, Intel Mac) | 🐢 slow | works, but the voice is much slower on a CPU |
+
+- macOS: [Homebrew](https://brew.sh) (setup installs ffmpeg, node, uv with it)
+- Linux / WSL: install `ffmpeg`, Node 18+ and [uv](https://docs.astral.sh/uv/) first (setup tells you the commands)
 - About 6 GB of free disk space for the models
 
 ## Install
@@ -46,6 +54,8 @@ npm run render -- example-ok
 open public/stories/example-ok/final.mp4
 ```
 The first voice run downloads the Chatterbox and Whisper models, which takes a few minutes.
+
+**Windows:** install [WSL](https://learn.microsoft.com/windows/wsl/install) (Ubuntu), then run all commands inside it.
 
 ## Your host (important)
 **No host character is included.** The host is the face of your channel, so it should be yours. Make it from any talking clip you own: a Blender render, a 2D animation, a puppet you filmed, and so on.
