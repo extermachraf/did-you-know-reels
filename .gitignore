@@ -1,0 +1,17 @@
+# secrets
+.env
+.env.*
+.mcp.json
+*.key
+# heavy / generated
+node_modules/
+.venv*/
+out/
+*.mp4
+*.wav
+.tts/
+public/stories/*/timeline.json
+public/stories/*/cover.jpg
+# your host is yours: never committed (make it with: npm run host -- my-host.mp4)
+public/theme/talk/*.jpg
+.DS_Store

@@ -1,0 +1,5 @@
+# the voice (Resemble AI Chatterbox, MIT licence); kept in its own env because it pins older torch/numpy
+chatterbox-tts==0.1.7
+librosa==0.11.0
+soundfile==0.14.0
+setuptools==80.10.2   # resemble-perth (the watermark) still needs pkg_resources

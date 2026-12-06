@@ -1,0 +1,103 @@
+# Claude Reels Skill
+
+**Turn Claude Code into a short-video studio.** You pick a subject, and Claude researches it, checks the facts, finds free-licence archive photos, writes the script, makes the voice, and renders a 30-second vertical video. You get a cover image and a ready caption too.
+
+It was built to run a real Instagram page, making 3 videos a day. Every video follows the same tested recipe: hook title, twist before 15 s, a second surprise, and a "send → comment → follow" ending.
+
+```
+you:    make a reel about where the word "OK" comes from
+Claude: researches 2+ sources per fact → finds Wikimedia photos → checks each photo
+        → writes the script → voice → checks the voice with Whisper → renders
+        → checks every frame → writes the caption + credits
+out:    public/stories/001-ok/final.mp4 · cover.jpg · caption.txt
+```
+
+## What you get
+- **A Claude Code skill**, [`make-reel`](.claude/skills/make-reel/SKILL.md). It is the full recipe: story beats, shot rules, cover styles, caption format and a quality checklist that Claude runs every time.
+- **A pipeline**, in `pipeline/`. It covers photo search and download with licence tracking, the AI voice (Chatterbox, with pitch-steady takes), word timings (Whisper), quality-check contact sheets and credits.
+- **A video template**, in `video/`, built with [Remotion](https://remotion.dev). It has old-print photos with Ken Burns zoom, word-by-word comic captions, text cards, punch and glitch transitions, a talking host, music ducking, sound effects, 4 cover styles and loudness at -14 LUFS.
+- **An example story**, in `public/stories/example-ok/`, so your first render works in minutes.
+
+## Requirements
+- macOS on **Apple Silicon** (M1 or newer), because Whisper runs on MLX
+- [Homebrew](https://brew.sh) and [Claude Code](https://claude.com/claude-code)
+- About 6 GB of free disk space for the models
+
+## Install
+```bash
+git clone https://github.com/<you>/claude-reels-skill.git
+cd claude-reels-skill
+./setup.sh
+```
+Setup installs ffmpeg, node and uv. It creates two Python environments and draws a **placeholder host**.
+
+Test it with the example:
+```bash
+npm run voice -- public/stories/example-ok
+npm run render -- example-ok
+open public/stories/example-ok/final.mp4
+```
+The first voice run downloads the Chatterbox and Whisper models, which takes a few minutes.
+
+## Your host (important)
+**No host character is included.** The host is the face of your channel, so it should be yours. Make it from any talking clip you own: a Blender render, a 2D animation, a puppet you filmed, and so on.
+
+```bash
+npm run host -- my-host.mp4 --face-x 0.5 --face-y 0.3 --face-h 0.25
+.venv/bin/python pipeline/check.py host      # look at out/check-host.jpg
+```
+- The clip needs about 2 seconds of the character talking.
+- `--face-x` and `--face-y` give where the **centre of the face** is in your clip, as fractions of the width and height.
+- `--face-h` gives how tall the face is from the top of the head to the chin, as a fraction of the clip's height.
+- The first frame is the **resting** frame, shown when nobody talks. Start the clip with the mouth closed, or pick another frame with `--rest 12`.
+
+The script takes 40 frames and scales and moves them so the face fits the round corner box, the full-screen ending and the "split" cover. Your frames are git-ignored, so they never get pushed by mistake.
+
+Also put your handle in `video/src/brand.ts`. It appears on the "+ FOLLOW" sticker.
+
+## Make a video
+Open Claude Code in the folder and ask:
+```
+make a reel
+```
+Claude follows the skill:
+1. It proposes 3 subjects and waits for your pick.
+2. It researches, with sources written in `story.md`.
+3. It writes `script.json`.
+4. It finds and checks the photos.
+5. It makes the voice and compares it with what Whisper hears.
+6. It renders and looks at every frame.
+7. It writes `caption.txt` with sources and credits.
+
+You get `final.mp4`, `cover.jpg` and `caption.txt` to post yourself. **The skill never posts for you.**
+
+### Commands (if you drive it by hand)
+| Step | Command |
+|------|---------|
+| Search photos | `.venv/bin/python pipeline/search_images.py "subject" "person"` |
+| Download photos and licences | `.venv/bin/python pipeline/fetch_images.py $S $S/images.json` |
+| Check photos | `.venv/bin/python pipeline/check.py photos $S`, then look at `out/check-photos.jpg` |
+| Voice and timings | `npm run voice -- $S` |
+| Check voice | `.venv/bin/python pipeline/check.py voice $S` |
+| Render | `npm run render -- <id>` |
+| Check frames | `.venv/bin/python pipeline/check.py frames $S`, then look at `out/check-frames.jpg` |
+| Credits | `.venv/bin/python pipeline/credits.py $S` |
+| Live preview | `npm run studio` |
+
+`$S` is the story folder, for example `public/stories/001-my-story`.
+
+## Customize
+- **Colours and fonts:** `video/src/theme.ts`
+- **Your handle:** `video/src/brand.ts`
+- **Voice:** the `"voice"` block in `script.json` (exaggeration and cfg), plus `TARGET` pitch in `pipeline/tts_chatterbox.py`
+- **Music:** replace `public/theme/music/hidden-agenda.mp3`, and update the credit line in `pipeline/credits.py`
+- **The recipe itself:** `.claude/skills/make-reel/SKILL.md`. Change the length, the story shape or the rules there, and Claude follows the new version.
+
+## Rules built into the skill
+- Every fact needs **2 good sources**, and myths are listed as "don't say".
+- Only **free-licence photos** are used (PD, CC0, CC BY, CC BY-SA), with credits in every caption. No logos, no children, no private people.
+- No medical, money or legal advice.
+- Claude checks the photos, the voice and the frames on every video before showing it to you.
+
+## Licences
+The code is MIT. The music (Kevin MacLeod, CC BY 4.0), the photos, Remotion and the other parts keep their own licences: see [CREDITS.md](CREDITS.md). **Remotion is free for individuals and small teams (up to 3 people).** Bigger companies need a Remotion company licence.

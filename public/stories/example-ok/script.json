@@ -1,0 +1,302 @@
+{
+ "id": "example-ok",
+ "title": "OK",
+ "year": "1839",
+ "hook": "OK WAS A JOKE?!",
+ "voice": {
+  "engine": "chatterbox",
+  "ref": null,
+  "exaggeration": 0.85,
+  "cfg": 0.35
+ },
+ "beats": [
+  {
+   "text": "Look at this sign. You say OK every day... but OK started as a joke!",
+   "keys": [
+    "OK",
+    "a joke"
+   ],
+   "shots": [
+    {
+     "type": "photo",
+     "src": "assets/okgif.jpg",
+     "credit": "OK sign · Kropotkine 113, CC BY 2.5",
+     "zoom": [
+      1,
+      1.2
+     ],
+     "focus": [
+      50,
+      50
+     ]
+    },
+    {
+     "type": "card",
+     "kicker": "THE WORD OK",
+     "big": "IT WAS A JOKE!",
+     "sub": "",
+     "at": "started",
+     "fx": "punch",
+     "sfx": "impact"
+    }
+   ]
+  },
+  {
+   "text": "Boston, 1839. Newspapers loved a silly game: short letters for words spelled wrong.",
+   "keys": [
+    "Boston",
+    "1839",
+    "spelled wrong"
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "kicker": "BOSTON · 1839",
+     "big": "A SILLY GAME",
+     "sub": "",
+     "sfx": "type"
+    },
+    {
+     "type": "photo",
+     "src": "assets/reader.jpg",
+     "credit": "Man reading a newspaper, 1840s · John Plumbe, public domain",
+     "zoom": [
+      1.1,
+      1.35
+     ],
+     "focus": [
+      50,
+      45
+     ],
+     "label": "NEWSPAPER JOKES",
+     "at": "silly"
+    },
+    {
+     "type": "photo",
+     "src": "assets/statest.jpg",
+     "credit": "State Street, Boston, about 1840 · public domain",
+     "zoom": [
+      1,
+      1.2
+     ],
+     "focus": [
+      50,
+      40
+     ],
+     "label": "BOSTON",
+     "at": "short"
+    }
+   ]
+  },
+  {
+   "text": "On March 23, a Boston paper wrote O.K. ... for oll korrect. A funny way to spell all correct!",
+   "keys": [
+    "March 23",
+    "O.K.",
+    "all correct"
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "kicker": "MARCH 23, 1839",
+     "big": "O.K.",
+     "sub": "",
+     "fx": "punch",
+     "sfx": "ding"
+    },
+    {
+     "type": "card",
+     "kicker": "O.K. MEANT",
+     "big": "OLL KORRECT",
+     "sub": "",
+     "at": "oll",
+     "sfx": "pop"
+    },
+    {
+     "type": "card",
+     "kicker": "= ALL CORRECT",
+     "big": "SPELLED WRONG!",
+     "sub": "",
+     "at": "funny"
+    }
+   ]
+  },
+  {
+   "text": "But here's the twist! In 1840, President Martin Van Buren ran again. And his nickname was Old Kinderhook... O.K.!",
+   "keys": [
+    "twist",
+    "Martin Van Buren",
+    "Old Kinderhook"
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "kicker": "WAIT…",
+     "big": "THE TWIST",
+     "sub": "",
+     "sfx": "scratch"
+    },
+    {
+     "type": "photo",
+     "src": "assets/vb.jpg",
+     "credit": "Martin Van Buren · Mathew Brady, public domain",
+     "zoom": [
+      1.2,
+      1.45
+     ],
+     "focus": [
+      50,
+      35
+     ],
+     "label": "PRESIDENT VAN BUREN",
+     "at": "Martin"
+    },
+    {
+     "type": "photo",
+     "src": "assets/kinderhook.jpg",
+     "credit": "Kinderhook, New York · Daniel Case, CC BY-SA 3.0",
+     "zoom": [
+      1,
+      1.2
+     ],
+     "focus": [
+      50,
+      50
+     ],
+     "label": "KINDERHOOK, HIS HOME TOWN",
+     "at": "And"
+    },
+    {
+     "type": "card",
+     "kicker": "OLD KINDERHOOK",
+     "big": "O.K.!",
+     "sub": "",
+     "at": "Old",
+     "fx": "punch",
+     "sfx": "impact"
+    }
+   ]
+  },
+  {
+   "text": "His fans made O.K. clubs... and O.K. spread everywhere!",
+   "keys": [
+    "O.K. clubs",
+    "everywhere"
+   ],
+   "shots": [
+    {
+     "type": "photo",
+     "src": "assets/vb1840.jpg",
+     "credit": "Martin Van Buren, Boston print, 1840 · B. W. Thayer, public domain",
+     "zoom": [
+      1,
+      1.2
+     ],
+     "focus": [
+      50,
+      55
+     ],
+     "label": "O.K. CLUBS"
+    },
+    {
+     "type": "photo",
+     "src": "assets/items.jpg",
+     "credit": "Van Buren campaign items · Cornell University Library, no known restrictions",
+     "zoom": [
+      1,
+      1.25
+     ],
+     "focus": [
+      50,
+      50
+     ],
+     "label": "IT SPREAD!",
+     "at": "spread"
+    }
+   ]
+  },
+  {
+   "text": "And the craziest part? He still lost the election!",
+   "keys": [
+    "lost the election"
+   ],
+   "shots": [
+    {
+     "type": "photo",
+     "src": "assets/rally.jpg",
+     "credit": "Poster for Harrison's 1840 rally, Boston · Library of Congress, public domain",
+     "zoom": [
+      1,
+      1.2
+     ],
+     "focus": [
+      50,
+      40
+     ],
+     "label": "THE OTHER GUY WON"
+    },
+    {
+     "type": "card",
+     "kicker": "THE CRAZIEST PART",
+     "big": "HE LOST!",
+     "sub": "",
+     "at": "lost",
+     "fx": "punch",
+     "sfx": "scratch"
+    }
+   ]
+  },
+  {
+   "text": "A joke the whole world says! Send this to a friend who says OK too much... comment: OK, if you didn't know! And follow for more!",
+   "keys": [
+    "the whole world"
+   ],
+   "shots": [
+    {
+     "type": "host"
+    },
+    {
+     "at": "Send",
+     "type": "host",
+     "fx": "none",
+     "cta": {
+      "step": 1,
+      "send": "A FRIEND WHO SAYS OK"
+     }
+    },
+    {
+     "at": "comment:",
+     "type": "host",
+     "fx": "none",
+     "cta": {
+      "step": 2,
+      "send": "A FRIEND WHO SAYS OK",
+      "comment": "\"OK\" IF YOU DIDN'T KNOW!"
+     }
+    },
+    {
+     "at": "follow",
+     "type": "host",
+     "fx": "none",
+     "cta": {
+      "step": 3,
+      "send": "A FRIEND WHO SAYS OK",
+      "comment": "\"OK\" IF YOU DIDN'T KNOW!"
+     }
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "style": "rays",
+  "photo": "assets/okgif.jpg",
+  "focus": [
+   50,
+   50
+  ],
+  "zoom": 1.0,
+  "hook": "OK WAS A JOKE?!",
+  "kicker": "TRUE STORY · BOSTON 1839",
+  "label": "THE WORD OK"
+ }
+}

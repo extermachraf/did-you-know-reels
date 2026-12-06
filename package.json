@@ -1,0 +1,26 @@
+{
+  "name": "claude-reels-skill",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "sh setup.sh",
+    "host": ".venv/bin/python pipeline/host.py",
+    "voice": ".venv/bin/python pipeline/voice.py",
+    "render": "sh pipeline/render.sh",
+    "studio": "remotion studio video/src/index.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.545",
+    "@remotion/google-fonts": "^4.0.545",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "typescript": "5.8.3"
+  },
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "A Claude Code skill + pipeline that makes fact-checked short story videos (Reels / Shorts / TikTok)"
+}
