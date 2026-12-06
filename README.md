@@ -98,7 +98,6 @@ You get `final.mp4`, `cover.jpg` and `caption.txt` to post yourself. **The skill
 ## Rules built into the skill
 - Every fact needs **2 good sources**, and myths are listed as "don't say".
 - Only **free-licence photos** are used (PD, CC0, CC BY, CC BY-SA), with credits in every caption. No logos, no children, no private people.
-- No medical, money or legal advice.
 - Claude checks the photos, the voice and the frames on every video before showing it to you.
 
 ## Licences

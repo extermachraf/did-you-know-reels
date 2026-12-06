@@ -24,7 +24,7 @@ Propose 3 subjects in one line each, wait for their choice. A good subject:
 - has **one mind-changing fact** a viewer can repeat to a friend in one sentence;
 - is **true and checkable**: 2 good sources for every fact (encyclopedias, museums, official sites, serious press);
 - makes people want to **send it** to a friend ("send this to a friend who…") — sends are the strongest growth signal;
-- is **not** medical, money or legal advice, and does not target a private person.
+- can be about any subject (health, money, law, science, food, places…), as long as every fact is sourced; it never targets a private person.
 
 ## 2. Research → `story.md`
 Create `public/stories/<nnn-name>/story.md`: every fact with its 2 sources (links), plus a **"careful"** list:

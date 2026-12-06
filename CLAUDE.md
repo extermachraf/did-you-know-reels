@@ -7,6 +7,6 @@ an excited AI voice, word-by-word captions and a talking host.
 - First time? Check that `./setup.sh` ran (`.venv`, `.venv-chatterbox`, `node_modules` exist) and that a host exists in
   `public/theme/talk/` — if not, see step 0 of the skill.
 - `SUBJECTS.md` = subjects already done. Never repeat one; add a line after each finished video.
-- Every fact needs 2 good sources. No medical, money or legal advice. Only free-licence photos (PD, CC0, CC BY, CC BY-SA).
+- Any subject is fine; every fact needs 2 good sources. Only free-licence photos (PD, CC0, CC BY, CC BY-SA).
 - Use `.venv/bin/python` for the pipeline scripts (system python has no Pillow/Whisper).
 - Never play audio out loud, never post or schedule for the user, never commit secrets (.env, .mcp.json).
