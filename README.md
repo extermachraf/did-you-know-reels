@@ -1,6 +1,8 @@
-# Claude Reels Skill
+# Did You Know Reels
 
-**Turn Claude Code into a short-video studio.** You pick a subject, and Claude researches it, checks the facts, finds free-licence archive photos, writes the script, makes the voice, and renders a 30-second vertical video. You get a cover image and a ready caption too.
+**A Claude Code skill for one niche: "did you know?" Reels.** Short, true history stories about everyday things (a word, an object, a famous place), told with real archive photos, an excited AI voice and your own talking host. You pick a subject. Claude researches it, checks every fact in 2 sources, finds free-licence photos, writes the script, makes the voice, and renders a 30-second vertical video, with a cover and a ready caption.
+
+> Not for every kind of video: talking-head tips, product ads, memes or tutorials need a different recipe.
 
 It was built to run a real Instagram page, making 3 videos a day. Every video follows the same tested recipe: hook title, twist before 15 s, a second surprise, and a "send → comment → follow" ending.
 
@@ -25,8 +27,8 @@ out:    public/stories/001-ok/final.mp4 · cover.jpg · caption.txt
 
 ## Install
 ```bash
-git clone https://github.com/extermachraf/claude-reels-skill.git
-cd claude-reels-skill
+git clone https://github.com/extermachraf/did-you-know-reels.git
+cd did-you-know-reels
 ./setup.sh
 ```
 Setup installs ffmpeg, node and uv. It creates two Python environments and draws a **placeholder host**.
