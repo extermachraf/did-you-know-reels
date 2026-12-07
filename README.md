@@ -2,11 +2,13 @@
 
 <p align="center"><img src="docs/demo.gif" width="300" alt="Demo: ask Claude for a reel, get a finished video"><br><sub>One sentence in Claude Code → a finished 34-second Reel (example render, with my own Blender host — yours goes there; no host is included).</sub></p>
 
+📖 **[Read the full story: how it works, step by step, with screenshots](docs/blog/README.md)**
+
 **A Claude Code skill for one niche: "did you know?" Reels.** Short, true history stories about everyday things (a word, an object, a famous place), told with real archive photos, an excited AI voice and your own talking host. You pick a subject. Claude researches it, checks every fact in 2 sources, finds free-licence photos, writes the script, makes the voice, and renders a 30-second vertical video, with a cover and a ready caption.
 
 > Not for every kind of video: talking-head tips, product ads, memes or tutorials need a different recipe.
 
-It was built to run a real Instagram page, making 3 videos a day. Every video follows the same tested recipe: hook title, twist before 15 s, a second surprise, and a "send → comment → follow" ending.
+Every video follows the same recipe: hook title, twist before 15 s, a second surprise, and a "send → comment → follow" ending.
 
 ```
 you:    make a reel about where the word "OK" comes from
