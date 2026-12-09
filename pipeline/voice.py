@@ -14,6 +14,7 @@ CHUNK_WORDS = 55                           # Chatterbox: max words spoken in one
 
 story = sys.argv[1]
 S = json.load(open(os.path.join(story, 'script.json')))
+GAP = S.get('gap', GAP)                    # optional per-story pause between chunks (the saga theme uses 0.1)
 pipes = {}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def kokoro(text, voice):
@@ -141,6 +142,6 @@ voice = np.concatenate(out)[:int(story_end * SR)]
 voice = np.pad(voice, (0, max(0, int(story_end * SR) - len(voice))))
 sf.write(os.path.join(story, 'voice.wav'), voice, SR)
 
-tl = {'title': S['title'], 'year': S['year'], 'hook': S.get('hook'), 'words': allw, 'beats': beats, 'storyEnd': round(story_end, 3), 'advert': None, 'total': round(story_end, 3)}
+tl = {'title': S['title'], 'year': S.get('year', ''), 'hook': S.get('hook'), 'words': allw, 'beats': beats, 'storyEnd': round(story_end, 3), 'advert': None, 'total': round(story_end, 3)}
 json.dump(tl, open(os.path.join(story, 'timeline.json'), 'w'), indent=1, ensure_ascii=False)
 print(f"{len(chunks)} chunks · story {story_end:.1f}s · total {tl['total']:.1f}s · {len(allw)} words")

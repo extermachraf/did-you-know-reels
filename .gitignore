@@ -14,4 +14,7 @@ public/stories/*/timeline.json
 public/stories/*/cover.jpg
 # your host is yours: never committed (make it with: npm run host -- my-host.mp4)
 public/theme/talk/*.jpg
+# saga theme: your puppet host (source pieces + built layers) stays yours too
+host/
+public/saga/host/
 .DS_Store

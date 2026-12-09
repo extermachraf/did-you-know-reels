@@ -37,11 +37,20 @@ say "4/5 Python env for the voice, Chatterbox (.venv-chatterbox)"
 uv venv --python 3.11 .venv-chatterbox
 uv pip install --python .venv-chatterbox/bin/python -r requirements-chatterbox.txt
 
-say "5/5 Sound effects + host"
+say "5/5 Sound effects, music + hosts"
 .venv/bin/python pipeline/sfx.py >/dev/null
+# saga theme: code-made beat + sound effects
+.venv/bin/python pipeline/saga_beat.py public/saga/theme/saga-beat.wav 75 >/dev/null
+.venv/bin/python pipeline/saga_sfx.py public/saga/theme/sfx >/dev/null
+if [ ! -f public/saga/host/puppet.json ]; then
+  .venv/bin/python pipeline/puppet/placeholder.py >/dev/null
+  .venv/bin/python pipeline/puppet/prep_puppet.py out/placeholder-host >/dev/null
+  echo "A placeholder saga host was drawn. Make your own: .claude/skills/make-saga-reel/HOST.md"
+fi
 if [ ! -f public/theme/talk/01.jpg ]; then
   .venv/bin/python pipeline/host.py --placeholder
   echo "A placeholder host was drawn. Make your own from a clip:  npm run host -- my-host.mp4"
 fi
 
 say "Done. Test it:  npm run voice -- public/stories/example-ok  &&  npm run render -- example-ok"
+echo "Saga theme:     npm run voice -- public/stories/example-saga  &&  npm run render -- example-saga"

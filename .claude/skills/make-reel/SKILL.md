@@ -8,6 +8,9 @@ description: Make a short vertical video (Instagram Reel / TikTok / YouTube Shor
 One Reel = one true, surprising story about something people use or say every day, told in 25–35 seconds.
 It ends with 3 files in `public/stories/<id>/`: `final.mp4`, `cover.jpg`, `caption.txt`.
 
+This is the default **retro** theme. For the ink-and-paper **saga** theme with a 2D puppet host, use the
+`make-saga-reel` skill instead (`.claude/skills/make-saga-reel/SKILL.md`).
+
 Work **one Reel at a time**. Finish it, show the 3 files to the user, and wait for their OK before the next one.
 
 ## 0. Before the first Reel (once)

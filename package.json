@@ -7,6 +7,8 @@
     "host": ".venv/bin/python pipeline/host.py",
     "voice": ".venv/bin/python pipeline/voice.py",
     "render": "sh pipeline/render.sh",
+    "puppet": ".venv/bin/python pipeline/puppet/prep_puppet.py",
+    "host-preview": "remotion render video/src/index.ts HostPreview out/host-preview.mp4",
     "studio": "remotion studio video/src/index.ts"
   },
   "dependencies": {

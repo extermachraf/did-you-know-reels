@@ -1,0 +1,194 @@
+{
+ "id": "example-saga",
+ "theme": "saga",
+ "title": "Hachiko",
+ "year": "1925",
+ "hook": "9 YEARS?!",
+ "gap": 0.1,
+ "voice": {
+  "engine": "chatterbox",
+  "ref": null,
+  "exaggeration": 0.7,
+  "cfg": 0.4
+ },
+ "cover": {
+  "lines": [
+   "HE WAITED",
+   "9 YEARS"
+  ],
+  "seal": "忠",
+  "anim": "shocked"
+ },
+ "beats": [
+  {
+   "text": "Would you wait for someone... for nine years? One dog did. Every single day.",
+   "keys": [
+    "nine years"
+   ],
+   "shots": [
+    {
+     "type": "host",
+     "anim": "talk"
+    },
+    {
+     "type": "host",
+     "anim": "shocked",
+     "at": "One"
+    }
+   ]
+  },
+  {
+   "text": "Tokyo, 1924. A professor named Ueno got a little puppy called Hachiko.",
+   "keys": [
+    "Ueno",
+    "Hachiko"
+   ],
+   "shots": [
+    {
+     "type": "photo",
+     "src": "assets/ueno.jpg",
+     "label": "PROFESSOR UENO",
+     "credit": "Unknown photographer · Public domain",
+     "zoom": [
+      1,
+      1.15
+     ],
+     "focus": [
+      50,
+      30
+     ]
+    },
+    {
+     "type": "photo",
+     "src": "assets/hachiko.jpg",
+     "at": "puppy",
+     "label": "HACHIKO",
+     "credit": "Unknown author · Public domain",
+     "zoom": [
+      1.05,
+      1.25
+     ],
+     "focus": [
+      40,
+      65
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Every evening, the dog waited for him at Shibuya station.",
+   "keys": [
+    "Shibuya"
+   ],
+   "shots": [
+    {
+     "type": "host",
+     "anim": "point_left"
+    }
+   ]
+  },
+  {
+   "text": "Then, in May 1925... the professor died at work. He never came back.",
+   "keys": [
+    "May 1925"
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "kicker": "MAY 1925",
+     "big": "GONE",
+     "sub": "he never came back"
+    },
+    {
+     "type": "host",
+     "anim": "zen",
+     "at": "He"
+    }
+   ]
+  },
+  {
+   "text": "But Hachiko kept coming. Every day... for 9 years, 9 months and 15 days!",
+   "keys": [
+    "9 years,",
+    "9 months",
+    "15 days!"
+   ],
+   "shots": [
+    {
+     "type": "host",
+     "anim": "point_up"
+    },
+    {
+     "type": "card",
+     "at": "for",
+     "kicker": "HE WAITED",
+     "big": "9 YEARS",
+     "sub": "9 months · 15 days",
+     "seal": "忠",
+     "fx": "punch"
+    }
+   ]
+  },
+  {
+   "text": "And the craziest part? In 1934, people built him a statue... and Hachiko was there to see it!",
+   "keys": [
+    "1934",
+    "statue"
+   ],
+   "shots": [
+    {
+     "type": "host",
+     "anim": "side_eye"
+    },
+    {
+     "type": "photo",
+     "src": "assets/statue1948.jpg",
+     "at": "In",
+     "label": "HIS STATUE",
+     "credit": "Unknown author · Public domain (rebuilt 1948)",
+     "zoom": [
+      1,
+      1.12
+     ],
+     "focus": [
+      70,
+      40
+     ]
+    },
+    {
+     "type": "host",
+     "anim": "mind_blown",
+     "at": "Hachiko"
+    }
+   ]
+  },
+  {
+   "text": "If this touched your heart... leave a like, and follow for more true stories!",
+   "newChunk": true,
+   "shots": [
+    {
+     "type": "host",
+     "anim": "talk"
+    },
+    {
+     "type": "host",
+     "anim": "point_up",
+     "at": "leave",
+     "cta": {
+      "step": 1,
+      "like": true
+     }
+    },
+    {
+     "type": "host",
+     "anim": "point_up",
+     "at": "follow",
+     "cta": {
+      "step": 2,
+      "like": true
+     }
+    }
+   ]
+  }
+ ]
+}

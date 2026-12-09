@@ -28,7 +28,25 @@ Every shot of the example Reel, plus its cover (the sheet Claude checks before s
 
 ![Storyboard of the example Reel](docs/storyboard.jpg)
 
-## Requirements
+## Two themes
+| Theme | Look | Host | Skill |
+|-------|------|------|-------|
+| **Retro** (default) | VHS / old-print photos, comic captions, orange | a talking clip of your character | [`make-reel`](.claude/skills/make-reel/SKILL.md) |
+| **Saga** (new) | washi paper, black ink cards, seals, pinned photo prints, a "REAL STUDY" source card, ink-brush wipes, camera slams | your **2D puppet** with lip-sync, blinking and 14 animations | [`make-saga-reel`](.claude/skills/make-saga-reel/SKILL.md) |
+
+The **saga** theme tells one real story in ~30 s (a study, an event, a real person; any niche) and ends on
+"like + follow". Its music and sound effects are made by code (no licences). A story uses it when its `script.json`
+has `"theme": "saga"`; `npm run render` picks the right template. Try it:
+```bash
+npm run voice -- public/stories/example-saga
+npm run render -- example-saga
+```
+Setup draws a simple **placeholder puppet** so this works at once. Make your own character with Gemini / Nano Banana
+(character sheet → head on green → mouth sheet → eyes grid → pose sheets), then build it:
+`npm run puppet -- host` and check it with `npm run host-preview`. Full guide: [HOST.md](.claude/skills/make-saga-reel/HOST.md).
+Page name, handle and colours: `video/src/saga/config.ts`.
+
+
 Works on **macOS, Linux and Windows (through WSL)**, with [Claude Code](https://claude.com/claude-code).
 
 | Computer | Speed | Notes |
@@ -102,12 +120,14 @@ You get `final.mp4`, `cover.jpg` and `caption.txt` to post yourself. **The skill
 | Render | `npm run render -- <id>` |
 | Check frames | `.venv/bin/python pipeline/check.py frames $S`, then look at `out/check-frames.jpg` |
 | Credits | `.venv/bin/python pipeline/credits.py $S` |
+| Build your saga puppet | `npm run puppet -- host`, then `npm run host-preview` |
 | Live preview | `npm run studio` |
 
 `$S` is the story folder, for example `public/stories/001-my-story`.
 
 ## Customize
 - **Colours and fonts:** `video/src/theme.ts`
+- **Saga theme:** page name, colours, doc stamp and tempo in `video/src/saga/config.ts`; the beat in `pipeline/saga_beat.py`; animations in `video/src/puppet/library.ts`
 - **Your handle:** `video/src/brand.ts`
 - **Voice:** the `"voice"` block in `script.json` (exaggeration and cfg), plus `TARGET` pitch in `pipeline/tts_chatterbox.py`
 - **Music:** replace `public/theme/music/hidden-agenda.mp3`, and update the credit line in `pipeline/credits.py`

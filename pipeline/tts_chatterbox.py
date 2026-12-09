@@ -22,6 +22,12 @@ dev = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_av
 m = ChatterboxTTS.from_pretrained(device=dev)
 kw = dict(exaggeration=v.get("exaggeration", 0.85), cfg_weight=v.get("cfg", 0.35))
 if v.get("ref"): kw["audio_prompt_path"] = v["ref"]
+# with a reference voice clip ("ref": a few seconds of clean speech you have the right to use), aim at the
+# reference's own pitch instead of the default voice's; or set "target" (Hz) yourself
+if "target" in v: TARGET = float(v["target"])
+elif v.get("ref"):
+    r, rsr = ta.load(v["ref"]); TARGET = pitch(r.mean(0, keepdim=True), rsr) or TARGET
+    print(f"  target pitch from reference: {TARGET:.0f} Hz", flush=True)
 for it in J["items"]:
     best = None
     for seed in ([v["seed"]] if "seed" in v else SEEDS):
